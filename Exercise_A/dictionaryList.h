@@ -1,5 +1,10 @@
-// dictionaryList.h
-// Lab 2 - Exercise A
+/*
+* File Name: dictionaryList.h
+* Assignment: Lab 1 Exercise A
+* Lab Section: B01
+* Completed by: Jack Shenfield
+* Submission Date: Sept 23, 2025
+*/
 
 #ifndef DICTIONARY_H
 #define DICTIONARY_H
@@ -30,7 +35,10 @@ typedef string Datum;
 //    is declared as a friend. For details on the friend keyword refer to your
 //    lecture notes.
 
+class DictionaryList; // forward declaration.
+
 class Node {
+  friend ostream& operator<<(ostream& os, const DictionaryList& dl);
   friend class DictionaryList;
 private:
   Key keyM;
@@ -41,12 +49,24 @@ private:
   Node(const Key& keyA, const Datum& datumA, Node *nextA);
 };
 
+
 class DictionaryList {
 public:
+  friend ostream& operator<<(ostream& os, const DictionaryList& dl);
   DictionaryList();
   DictionaryList(const DictionaryList& source);
   DictionaryList& operator =(const DictionaryList& rhs);
   ~DictionaryList();
+
+  // [] operator must be overloaded, as per error message I see
+  Datum& operator[](int index);
+
+  // Const version
+  const Datum& operator[](int index) const;
+
+
+
+  
 
   int size() const;
   // PROMISES: Returns number of keys in the table.

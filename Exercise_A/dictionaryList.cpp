@@ -1,5 +1,10 @@
-// Lab 2 - Exercise A
-
+/*
+* File Name: dictionaryList.cpp
+* Assignment: Lab 1 Exercise A
+* Lab Section: B01
+* Completed by: Jack Shenfield
+* Submission Date: Sept 23, 2025
+*/
 
 #include <assert.h>
 #include <iostream>
@@ -222,4 +227,40 @@ void DictionaryList::copy(const DictionaryList& source)
 
 }
 
+Datum& DictionaryList::operator[](int index){
 
+  assert(index >= 0 && index < sizeM); // assert index exists within the dicList
+
+  Node *p = headM; // start pointing at head node
+
+  for(int i = 0; i < index; i++){ // iterate until desired index
+    p = p->nextM;
+  } 
+
+  return p->datumM; // return data of desired index
+
+}
+
+ostream& operator<<(ostream& os, const DictionaryList& dl) {
+
+  for (Node *p = dl.headM; p != 0; p = p->nextM){ // walk through entire dictionary
+    os << p->keyM << " " << p->datumM << '\n'; // print key and data of each node
+  }
+  return os; // return the output stream
+}
+
+// After troubleshooting with ChatGPT, realized I needed a const version.
+
+const Datum& DictionaryList::operator[](int index) const{
+
+  assert(index >= 0 && index < sizeM); // assert index exists within the dicList
+
+  Node *p = headM; // start pointing at head node
+
+  for(int i = 0; i < index; i++){ // iterate until desired index
+    p = p->nextM;
+  } 
+
+  return p->datumM; // return data of desired index
+
+}

@@ -1,5 +1,10 @@
-// Lab2_exAmain.cpp
-// Lab 2 - Exercise A
+/*
+* File Name: Lab2_exAmain.cpp
+* Assignment: Lab 1 Exercise A
+* Lab Section: B01
+* Completed by: Jack Shenfield
+* Submission Date: Sept 23, 2025
+*/
 
 #include <assert.h>
 #include <iostream>
@@ -16,7 +21,7 @@ void test_operator_overloading(DictionaryList& dl);
 int main()
 {
   DictionaryList dl = dictionary_tests();
-#if 0
+#if 1
  test_operator_overloading(dl);
 #endif
   return 0;
@@ -73,7 +78,7 @@ void print(DictionaryList& dl)
 }
 
 
-#if 0
+#if 1
 void test_operator_overloading(DictionaryList& dl)
 {
 
